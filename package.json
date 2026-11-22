@@ -1,0 +1,19 @@
+{
+  "name": "aa-website",
+  "private": true,
+  "type": "module",
+  "description": "aarontabi.com: static pages plus the Musings section, built with Eleventy.",
+  "scripts": {
+    "build": "eleventy",
+    "preview": "MUSINGS_PREVIEW=1 eleventy --serve",
+    "start": "eleventy --serve"
+  },
+  "devDependencies": {
+    "@11ty/eleventy": "3.1.8",
+    "@11ty/eleventy-img": "7.1.1",
+    "@11ty/eleventy-plugin-rss": "3.1.0"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

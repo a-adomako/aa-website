@@ -1,0 +1,90 @@
+---
+layout: musings-base.njk
+---
+{%- set canonical = site.url + page.url -%}
+{%- set shareUrl = canonical + "?utm_source=linkedin&utm_medium=share&utm_campaign=" + musingSlug -%}
+{%- set related = collections.musings | related(page, category) -%}
+<article class="musing" data-musing="{{ musingSlug }}" data-reading-minutes="{{ content | readingTime }}">
+    <a class="back-link" href="/musings/">&larr; Musings</a>
+
+    {%- if sample or status != "published" %}
+    <p class="musing-flag">{% if sample %}Sample content · {% endif %}{% if status != "published" %}Draft · {% endif %}Only visible in local preview</p>
+    {%- endif %}
+
+    <header class="musing-header">
+        {%- if category %}
+        <p class="musing-eyebrow">{{ category }}</p>
+        {%- endif %}
+        <h1 class="musing-title">{{ title }}</h1>
+        {%- if subtitle %}
+        <p class="musing-subtitle">{{ subtitle }}</p>
+        {%- endif %}
+        <p class="musing-meta">
+            <time datetime="{{ page.date | isoDate }}">{{ page.date | readableDate }}</time>
+            <span aria-hidden="true">·</span> {{ content | readingTime }} min read
+            {%- if updated and (updated | isoDate) != (page.date | isoDate) %}
+            <span aria-hidden="true">·</span> Updated <time datetime="{{ updated | isoDate }}">{{ updated | readableDate }}</time>
+            {%- endif %}
+        </p>
+    </header>
+
+    <div class="prose">
+        {{ content | safe }}
+    </div>
+    <div class="musing-end" aria-hidden="true"></div>
+
+    <footer class="musing-footer">
+        <div class="musing-share">
+            <span class="musing-share-label">Share</span>
+            <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ shareUrl | urlencode }}" target="_blank" rel="noopener" data-share="linkedin">LinkedIn</a>
+            <button type="button" data-share="copy" data-url="{{ canonical }}">Copy link</button>
+            <span class="musing-share-status" role="status" aria-live="polite"></span>
+        </div>
+
+        {%- if linkedin_url %}
+        <p class="musing-linkedin"><a href="{{ linkedin_url }}" target="_blank" rel="noopener" data-cta="linkedin_discussion">Join the discussion on LinkedIn &rarr;</a></p>
+        {%- endif %}
+
+        <section class="musing-cta" aria-labelledby="musing-cta-title">
+            <h2 id="musing-cta-title">Thanks for reading</h2>
+            <p>If this was useful, take a look at the systems I've built, or get in touch to talk about yours.</p>
+            <p class="musing-cta-links">
+                <a href="/#tab=projects" data-cta="projects">See my projects &rarr;</a>
+                <a href="/#contact" data-cta="contact">Get in touch &rarr;</a>
+            </p>
+        </section>
+
+        {%- if related.length %}
+        <section class="musing-related" aria-labelledby="musing-related-title">
+            <h2 id="musing-related-title">More musings</h2>
+            <ul>
+                {%- for item in related %}
+                <li>
+                    <a href="{{ item.url }}" data-related="{{ item.data.musingSlug }}">
+                        <span class="musing-related-title">{{ item.data.title }}</span>
+                        <span class="musing-related-meta">{{ item.date | readableDate }}</span>
+                    </a>
+                </li>
+                {%- endfor %}
+            </ul>
+        </section>
+        {%- endif %}
+    </footer>
+</article>
+
+{%- set ld = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "headline": title,
+    "description": description,
+    "datePublished": page.date | isoDate,
+    "dateModified": (updated or page.date) | isoDate,
+    "author": { "@type": "Person", "name": "Aaron Tabi", "url": site.url + "/" },
+    "publisher": { "@type": "Person", "name": "Aaron Tabi", "url": site.url + "/" },
+    "mainEntityOfPage": { "@type": "WebPage", "@id": canonical },
+    "url": canonical,
+    "image": site.url + (image or site.ogImage),
+    "articleSection": category or "Musings",
+    "isPartOf": { "@type": "Blog", "name": "Musings", "url": site.url + "/musings/" }
+} %}
+<script type="application/ld+json">{{ ld | jsonLd | safe }}</script>

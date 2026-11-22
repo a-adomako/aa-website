@@ -61,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css?v=10">
+    <link rel="stylesheet" href="css/styles.css?v=11">
 </head>
 
 <body>
@@ -69,9 +69,12 @@
 
     <nav>
         <a href="#" class="site-name" data-tab-link="home">Aaron Tabi</a>
-        <div class="tabs" role="tablist">
-            <button class="tab-link active" id="tabbtn-home" data-tab="home" role="tab" aria-selected="true" aria-controls="tab-home">Home</button>
-            <button class="tab-link" id="tabbtn-projects" data-tab="projects" role="tab" aria-selected="false" aria-controls="tab-projects">Projects</button>
+        <div class="tabs">
+            <div class="tabs-group" role="tablist">
+                <button class="tab-link active" id="tabbtn-home" data-tab="home" role="tab" aria-selected="true" aria-controls="tab-home">Home</button>
+                <button class="tab-link" id="tabbtn-projects" data-tab="projects" role="tab" aria-selected="false" aria-controls="tab-projects">Projects</button>
+            </div>
+            <a class="tab-link" href="/musings/">Musings</a>
         </div>
         <!-- Change the city name and data-timezone together (IANA zone, e.g. Europe/London) -->
         <p class="local-time" id="local-time" data-timezone="Africa/Accra">
@@ -192,7 +195,7 @@
 
         // ===== Tab router (Home / Projects), hash-synced =====
         (function tabs() {
-            const tabLinks = document.querySelectorAll('.tab-link');
+            const tabLinks = document.querySelectorAll('.tab-link[data-tab]');
             const panels = document.querySelectorAll('.tab-panel');
 
             function activateTab(name, opts) {
@@ -237,7 +240,7 @@
         })();
     </script>
     <script src="js/local-time.js?v=3"></script>
-    <script src="js/contact.js"></script>
+    <script src="js/contact.js?v=2"></script>
 </body>
 
 </html>

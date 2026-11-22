@@ -101,6 +101,16 @@ nav {
     border: 1px solid #eaeaea;
 }
 
+/* Home / Projects switch in place; Musings is a link to its own page */
+.tabs-group {
+    display: flex;
+    gap: inherit;
+}
+
+a.tab-link {
+    line-height: normal;
+}
+
 .tab-link {
     font-family: inherit;
     font-size: 0.8125rem;
@@ -797,6 +807,10 @@ section {
     .tabs {
         order: 3;
         width: 100%;
+    }
+
+    .tabs-group {
+        flex: 2;
     }
 
     .tab-link {

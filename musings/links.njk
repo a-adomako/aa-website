@@ -1,0 +1,31 @@
+---
+layout: musings-base.njk
+permalink: /musings/links/
+eleventyExcludeFromCollections: true
+noindex: true
+metaTitle: Tracked links — Musings
+metaDescription: "LinkedIn tracking links for each published musing."
+---
+{#- Not linked from the site and kept out of the sitemap. Copy these links into LinkedIn posts. -#}
+<section class="musings musing-links">
+    <h1 class="musings-title">Tracked links</h1>
+    <p class="musings-intro">Use these when you post a musing on LinkedIn. Analytics will credit the visits to that post, and the page's canonical URL stays the same.</p>
+
+    {%- if collections.musings.length %}
+    <ul class="musing-links-list">
+        {%- for item in collections.musings %}
+        {%- set tracked = site.url + item.url + "?utm_source=linkedin&utm_medium=social&utm_campaign=" + item.data.musingSlug %}
+        <li>
+            <p class="musing-links-title">{{ item.data.title }}</p>
+            <div class="musing-links-row">
+                <input type="text" readonly value="{{ tracked }}" aria-label="Tracked LinkedIn link for {{ item.data.title }}">
+                <button type="button" data-copy="{{ tracked }}">Copy</button>
+            </div>
+        </li>
+        {%- endfor %}
+    </ul>
+    <p class="musing-links-status" role="status" aria-live="polite"></p>
+    {%- else %}
+    <p class="musings-empty">Links appear here once a musing is published.</p>
+    {%- endif %}
+</section>

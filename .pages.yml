@@ -1,0 +1,90 @@
+# Pages CMS configuration (https://pagescms.org). Edits musings in content/musings/.
+# Every save commits to main, and GitHub Actions rebuilds the site.
+# A musing only goes live when Status is "Published".
+
+media:
+  input: musings/images
+  output: /musings/images
+  categories: [image]
+  rename: safe
+
+content:
+  - name: musings
+    label: Musings
+    type: collection
+    path: content/musings
+    format: yaml-frontmatter
+    filename: "{primary}.md"
+    view:
+      fields: [title, status, date]
+      primary: title
+      sort: [date, title]
+      default:
+        sort: date
+        order: desc
+    fields:
+      - name: title
+        label: Title
+        type: string
+        required: true
+      - name: subtitle
+        label: Subtitle
+        type: string
+        description: Optional line shown under the title.
+      - name: description
+        label: Description
+        type: text
+        required: true
+        description: One or two sentences. Used on the Musings page, in search results and in link previews.
+        options:
+          maxlength: 200
+      - name: status
+        label: Status
+        type: select
+        required: true
+        description: Drafts never appear on the website. Choose Published to put it live.
+        options:
+          values:
+            - name: draft
+              label: Draft
+            - name: published
+              label: Published
+      - name: date
+        label: Publication date
+        type: date
+        required: true
+        options:
+          format: yyyy-MM-dd
+      - name: updated
+        label: Last updated
+        type: date
+        default: ""
+        description: Optional. Set when you meaningfully revise a published musing.
+        options:
+          format: yyyy-MM-dd
+      - name: category
+        label: Category
+        type: string
+        description: Optional single topic, such as Engineering or Automation.
+      - name: slug
+        label: URL slug
+        type: string
+        pattern: "^[a-z0-9-]*$"
+        description: Optional. Leave empty to use the file name. Never change it after publishing, or links will break.
+      - name: image
+        label: Social preview image
+        type: image
+        description: Optional. 1200×630 works best for LinkedIn. Falls back to the site image.
+      - name: image_alt
+        label: Social preview image description
+        type: string
+        description: Describe the preview image for people using screen readers.
+      - name: linkedin_url
+        label: LinkedIn post URL
+        type: string
+        description: Optional. Adds a "Join the discussion on LinkedIn" link at the end.
+      - name: body
+        label: Content
+        type: rich-text
+        options:
+          format: markdown

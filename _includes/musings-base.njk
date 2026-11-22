@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <!-- Umami Analytics -->
+    <script defer src="https://cloud.umami.is/script.js"
+        data-website-id="9504de61-ccac-483d-a3b0-4f2b205542ce"></script>
+    <!-- Google tag (gtag.js) -->
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-XPM3ZPX03S"></script>
+    <script>
+        window.dataLayer = window.dataLayer || [];
+        function gtag() { dataLayer.push(arguments); }
+        gtag('js', new Date());
+        gtag('config', 'G-XPM3ZPX03S');
+    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{{ metaTitle }}</title>
+    <meta name="description" content="{{ metaDescription }}">
+    {%- if noindex or preview %}
+    <meta name="robots" content="noindex">
+    {%- endif %}
+    <link rel="canonical" href="{{ site.url }}{{ page.url }}">
+
+    <!-- Open Graph -->
+    <meta property="og:type" content="{{ ogType or 'website' }}">
+    <meta property="og:site_name" content="Aaron Tabi">
+    <meta property="og:title" content="{{ title or metaTitle }}">
+    <meta property="og:description" content="{{ metaDescription }}">
+    <meta property="og:url" content="{{ site.url }}{{ page.url }}">
+    {%- if ogImage %}
+    <meta property="og:image" content="{{ site.url }}{{ ogImage }}">
+    {%- else %}
+    <meta property="og:image" content="{{ site.url }}{{ site.ogImage }}">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+    {%- endif %}
+    {%- if ogImageAlt %}
+    <meta property="og:image:alt" content="{{ ogImageAlt }}">
+    {%- endif %}
+    {%- if ogType == "article" %}
+    <meta property="article:published_time" content="{{ page.date | isoDate }}">
+    <meta property="article:author" content="Aaron Tabi">
+    {%- endif %}
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:site" content="{{ site.twitter }}">
+    <meta name="twitter:title" content="{{ title or metaTitle }}">
+    <meta name="twitter:description" content="{{ metaDescription }}">
+    <meta name="twitter:image" content="{{ site.url }}{{ ogImage or site.ogImage }}">
+
+    <link rel="alternate" type="application/rss+xml" title="Musings — Aaron Tabi" href="/musings/feed.xml">
+    <link rel="icon"
+        href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%23111'/><text x='50' y='68' font-family='Inter,system-ui,sans-serif' font-size='48' font-weight='600' fill='white' text-anchor='middle'>AT</text></svg>">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="/css/styles.css?v=11">
+    <link rel="stylesheet" href="/css/musings.css?v=1">
+</head>
+
+<body>
+    <div class="top-line" aria-hidden="true"></div>
+
+    <nav>
+        <a href="/" class="site-name">Aaron Tabi</a>
+        <div class="tabs">
+            <a class="tab-link" href="/">Home</a>
+            <a class="tab-link" href="/#tab=projects">Projects</a>
+            <a class="tab-link active" href="/musings/" aria-current="{{ 'page' if page.url == '/musings/' else 'true' }}">Musings</a>
+        </div>
+        <p class="local-time" id="local-time" data-timezone="Africa/Accra">
+            <span class="local-time-dot" aria-hidden="true"></span>Accra&nbsp;·&nbsp;<time class="local-time-clock"></time>
+        </p>
+    </nav>
+
+    <main>
+        {{ content | safe }}
+    </main>
+
+    <script src="/js/local-time.js?v=3"></script>
+    <script src="/js/musings.js?v=1"></script>
+</body>
+
+</html>

@@ -1,0 +1,40 @@
+---
+layout: musings-base.njk
+permalink: /musings/
+eleventyExcludeFromCollections: true
+metaTitle: Musings — Aaron Tabi
+metaDescription: "Musings by Aaron Tabi: ideas, lessons and observations from building systems, automation and AI tools."
+---
+<section class="musings">
+    <h1 class="musings-title">Musings</h1>
+    <p class="musings-intro">Ideas, lessons and observations from building systems, automation and AI tools.</p>
+
+    {%- set posts = collections.musings %}
+    {%- if posts.length %}
+    {%- for group in posts | byYear %}
+    <section class="musings-year" aria-labelledby="year-{{ group.year }}">
+        <h2 class="musings-year-title" id="year-{{ group.year }}">{{ group.year }}</h2>
+        <ol class="musings-list">
+            {%- for item in group.items %}
+            <li>
+                <a class="musing-item" href="{{ item.url }}">
+                    <span class="musing-item-meta">
+                        <time datetime="{{ item.date | isoDate }}">{{ item.date | readableDate }}</time>
+                        <span aria-hidden="true">·</span> {{ item.rawInput | readingTime }} min read
+                        {%- if item.data.category %} <span aria-hidden="true">·</span> {{ item.data.category }}{% endif %}
+                        {%- if item.data.sample or item.data.status != "published" %} <span class="musing-item-flag">{% if item.data.sample %}Sample{% else %}Draft{% endif %}</span>{% endif %}
+                    </span>
+                    <span class="musing-item-title">{{ item.data.title }}</span>
+                    <span class="musing-item-desc">{{ item.data.description }}</span>
+                </a>
+            </li>
+            {%- endfor %}
+        </ol>
+    </section>
+    {%- endfor %}
+    {%- else %}
+    <p class="musings-empty">The first musings are on their way.</p>
+    {%- endif %}
+
+    <p class="musings-feed"><a href="/musings/feed.xml">Follow via RSS</a></p>
+</section>

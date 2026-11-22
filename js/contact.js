@@ -17,6 +17,8 @@
     }
 
     toggle.addEventListener('click', () => setOpen(form.hidden));
+    // Links to /#contact (e.g. from Musings) open the form straight away.
+    if (location.hash === '#contact') setOpen(true);
     form.addEventListener('keydown', event => {
         if (event.key === 'Escape') {
             setOpen(false);
