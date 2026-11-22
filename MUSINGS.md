@@ -2,11 +2,9 @@
 
 Musings live at [aarontabi.com/musings/](https://aarontabi.com/musings/). Each musing is a Markdown file in `content/musings/`, and its images go in `musings/images/`. GitHub Actions turns them into static pages whenever `main` changes, usually within two minutes.
 
-## One-time setup
+## Setup
 
-1. Go to [app.pagescms.org](https://app.pagescms.org) and sign in with GitHub.
-2. Install the Pages CMS GitHub App on the `a-adomako/aa-website` repository when asked.
-3. Open the repository. Pages CMS reads `.pages.yml` and shows a **Musings** collection.
+Pages CMS is connected to `a-adomako/aa-website` (set up November 2026). Sign in at [app.pagescms.org](https://app.pagescms.org) with GitHub and open the repository to see the **Musings** collection. Its fields come from `.pages.yml`; edit that file to add or change fields.
 
 ## Write and publish
 

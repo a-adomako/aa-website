@@ -1,6 +1,6 @@
 # aa-website
 
-Personal site for Aaron Tabi — [aarontabi.com](https://aarontabi.com). Static HTML/CSS/JS, deployed on GitHub Pages from `main`.
+Personal site for Aaron Tabi — [aarontabi.com](https://aarontabi.com). Static HTML/CSS/JS plus the Eleventy-built Musings section. Every push to `main` runs `.github/workflows/deploy.yml`, which builds `_site/` and deploys it to GitHub Pages (Pages source: GitHub Actions). Pushing alone is not enough if that workflow fails; check the Actions tab.
 
 ## Editing
 
@@ -22,3 +22,5 @@ npm install
 npm run build     # outputs _site/
 npm start         # local server at http://localhost:8080
 ```
+
+On this Mac, run these with Homebrew's Node (`/opt/homebrew/bin/node`). Another Node install on the PATH can't load the image library, which turns image resizing off.
