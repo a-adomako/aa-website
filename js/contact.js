@@ -20,11 +20,13 @@
 
     // Calls to action elsewhere on the page open the form, tagged with the role they came from.
     const roleInput = document.getElementById('contact-role');
+    const conversationInput = document.getElementById('contact-conversation');
     const message = document.getElementById('contact-message');
     const defaultPrompt = message.placeholder;
     window.openContact = function openContact(opts) {
         opts = opts || {};
         if (roleInput) roleInput.value = opts.role || '';
+        if (conversationInput) conversationInput.value = opts.conversation || '';
         message.placeholder = opts.prompt || defaultPrompt;
         setOpen(true);
         const smooth = !matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -60,7 +62,8 @@
                     name: data.name,
                     email: data.email,
                     message: data.message,
-                    role: data.role || 'Not specified'
+                    role: data.role || 'Not specified',
+                    ...(data.conversation ? { conversation: data.conversation } : {})
                 })
             });
             const result = await response.json().catch(() => ({}));

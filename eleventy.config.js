@@ -40,6 +40,7 @@ export default function (eleventyConfig) {
     eleventyConfig.setTemplateFormats(["md", "njk"]);
     eleventyConfig.ignores.add("*.md");          // README and the publishing guide stay out of the site
     eleventyConfig.ignores.add("_site/**");
+    eleventyConfig.ignores.add("supabase/**");    // the fit-chat backend is deployed to Supabase, not the site
 
     // Existing site, copied as-is.
     ["*.html", "CNAME", "robots.txt", "css", "js", "assets", "musings/images"].forEach(path =>

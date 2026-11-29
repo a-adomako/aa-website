@@ -413,6 +413,186 @@ main {
     text-decoration-color: #800020;
 }
 
+/* "See if we're a fit" question box */
+.ask-form {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 0.9rem;
+}
+
+.ask-form input {
+    flex: 1;
+    min-width: 0;
+    font: inherit;
+    font-size: 0.95rem;
+    color: #111;
+    background: #fafafa;
+    border: 1px solid #ececec;
+    border-radius: 10px;
+    padding: 0.7rem 0.85rem;
+    transition: border-color 0.15s, background-color 0.15s;
+}
+
+.ask-form input::placeholder {
+    color: #aaa;
+}
+
+.ask-form input:focus {
+    outline: none;
+    background: #fff;
+    border-color: #111;
+}
+
+.ask-send {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #fff;
+    background: #111;
+    border: 0;
+    border-radius: 999px;
+    padding: 0 1.4rem;
+    cursor: pointer;
+    transition: opacity 0.15s;
+}
+
+.ask-send:hover {
+    opacity: 0.85;
+}
+
+.ask-send:disabled {
+    opacity: 0.5;
+    cursor: default;
+}
+
+.ask-suggestions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 1.5rem;
+}
+
+.ask-suggestions[hidden] {
+    display: none;
+}
+
+.ask-chip {
+    font-family: inherit;
+    font-size: 0.8125rem;
+    color: #555;
+    background: #f3f3f3;
+    border: 1px solid #eaeaea;
+    border-radius: 999px;
+    padding: 0.4rem 0.85rem;
+    cursor: pointer;
+    text-align: left;
+    transition: color 0.15s, border-color 0.15s;
+}
+
+.ask-chip:hover {
+    color: #111;
+    border-color: #ccc;
+}
+
+.ask-thread {
+    display: grid;
+}
+
+.ask-turn {
+    padding: 1.25rem 0;
+    border-top: 1px solid #eee;
+    animation: fadeIn 0.25s ease-out;
+}
+
+.ask-turn:last-child {
+    border-bottom: 1px solid #eee;
+}
+
+.ask-q {
+    font-size: 0.95rem;
+    font-weight: 600;
+    color: #111;
+    margin-bottom: 0.5rem;
+}
+
+.ask-a p {
+    font-size: 0.95rem;
+    color: #555;
+    line-height: 1.7;
+    max-width: 580px;
+}
+
+.ask-a p + p {
+    margin-top: 0.6rem;
+}
+
+.ask-error p {
+    color: #800020;
+}
+
+.ask-links {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+    margin-top: 0.75rem;
+}
+
+.ask-link {
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #800020;
+}
+
+.ask-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+
+.ask-dots {
+    display: inline-flex;
+    gap: 4px;
+    padding: 0.5rem 0;
+}
+
+.ask-dots span {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #bbb;
+    animation: askPulse 1s ease-in-out infinite;
+}
+
+.ask-dots span:nth-child(2) { animation-delay: 0.15s; }
+.ask-dots span:nth-child(3) { animation-delay: 0.3s; }
+
+@keyframes askPulse {
+    0%, 100% { opacity: 0.3; }
+    50% { opacity: 1; }
+}
+
+.ask-handoff {
+    margin-top: 1.25rem;
+}
+
+.ask-handoff[hidden] {
+    display: none;
+}
+
+.ask-note {
+    margin-top: 1rem;
+    font-size: 0.75rem;
+    color: #aaa;
+}
+
+.fit-browse {
+    margin-top: 2.5rem;
+}
+
+.fit-browse[open] .project-more-title {
+    margin-bottom: 1.25rem;
+}
+
 /* Call to action at the foot of each project page */
 .pp-cta {
     margin-top: 3.5rem;
