@@ -61,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css?v=13">
+    <link rel="stylesheet" href="css/styles.css?v=14">
 </head>
 
 <body>
@@ -95,8 +95,8 @@
                     Augmentum Media I lead a 7-person creator discovery team supporting 20+ influencer marketing
                     campaigns, and build the systems that make it run.</p>
                 <div class="hero-actions">
-                    <a class="hero-cta" href="#contact" data-cta="hero">Tell me what you're working on <span aria-hidden="true">&rarr;</span></a>
-                    <a class="hero-secondary" href="#fit" data-cta="fit">See if we're a fit <span aria-hidden="true">&darr;</span></a>
+                    <a class="hero-cta" href="#fit" data-cta="fit">See if we're a fit <span aria-hidden="true">&darr;</span></a>
+                    <a class="hero-secondary" href="#contact" data-cta="contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
                 </div>
                 <p class="building-line">Building <a href="https://pantheonadvertising.com" target="_blank" rel="noopener">Pantheon</a> &rarr;</p>
             </section>
@@ -110,14 +110,14 @@
                 <form class="ask-form" id="ask-form">
                     <label class="sr-only" for="ask-input">Your question</label>
                     <input id="ask-input" name="question" type="text" maxlength="500" autocomplete="off"
-                        placeholder="e.g. Has he built lead routing?" required>
+                        placeholder="e.g. Has Aaron built lead routing?" required>
                     <button type="submit" class="ask-send" id="ask-send">Ask</button>
                 </form>
                 <div class="ask-suggestions" id="ask-suggestions">
-                    <button type="button" class="ask-chip">Has he run cold email infrastructure at scale?</button>
-                    <button type="button" class="ask-chip">Has he managed a team?</button>
-                    <button type="button" class="ask-chip">Has he built internal tools with AI?</button>
-                    <button type="button" class="ask-chip">Does he know Clay and data enrichment?</button>
+                    <button type="button" class="ask-chip">Has Aaron run cold email infrastructure at scale?</button>
+                    <button type="button" class="ask-chip">Has Aaron managed a team?</button>
+                    <button type="button" class="ask-chip">Has Aaron built internal tools with AI?</button>
+                    <button type="button" class="ask-chip">Does Aaron know Clay and data enrichment?</button>
                 </div>
 
                 <div class="ask-thread" id="ask-thread" aria-live="polite"></div>
@@ -295,7 +295,7 @@
 
         document.querySelectorAll('[data-cta]').forEach(a => a.addEventListener('click', e => {
             track('hero_cta', { cta: a.dataset.cta });
-            if (a.dataset.cta === 'hero') {
+            if (a.dataset.cta === 'contact') {
                 e.preventDefault();
                 window.openContact && window.openContact({});
             }
