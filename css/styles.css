@@ -165,7 +165,7 @@ main {
    Statement (Home)
    ======================================== */
 
-/* Home fits one screen: statement in the middle, contact pinned to the bottom */
+/* Home: the statement fills the first screen, the role picker and contact follow */
 #tab-home.active {
     display: flex;
     flex-direction: column;
@@ -174,10 +174,11 @@ main {
 }
 
 .statement {
-    flex: 1;
     display: flex;
     flex-direction: column;
     justify-content: center;
+    min-height: 92vh;
+    min-height: 92svh;
     padding: calc(4rem + 60px) 0 4rem;
 }
 
@@ -223,6 +224,218 @@ main {
 
 .building-line a:hover {
     text-decoration-color: #800020;
+}
+
+/* Hero calls to action */
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.5rem;
+    margin-top: 2rem;
+}
+
+.hero-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.4rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #fff;
+    background: #111;
+    border-radius: 999px;
+    padding: 0.7rem 1.35rem;
+    transition: opacity 0.15s;
+}
+
+.hero-cta:hover {
+    opacity: 0.85;
+}
+
+.hero-secondary {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #666;
+    transition: color 0.15s;
+}
+
+.hero-secondary:hover {
+    color: #111;
+}
+
+/* ========================================
+   Role picker ("What are you hiring for?")
+   ======================================== */
+
+.fit {
+    padding: 2rem 0 5rem;
+    scroll-margin-top: 80px;
+}
+
+.fit-title {
+    font-size: 1.75rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.03em;
+    margin-bottom: 0.5rem;
+}
+
+.fit-intro {
+    color: #666;
+    margin-bottom: 1.5rem;
+}
+
+.fit-roles {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.fit-role {
+    font-family: inherit;
+    font-size: 0.875rem;
+    font-weight: 500;
+    color: #555;
+    background: #f3f3f3;
+    border: 1px solid #eaeaea;
+    border-radius: 999px;
+    padding: 0.5rem 1rem;
+    cursor: pointer;
+    transition: background 0.15s, color 0.15s, border-color 0.15s;
+}
+
+.fit-role:hover {
+    color: #111;
+    border-color: #ccc;
+}
+
+.fit-role.active {
+    background: #111;
+    border-color: #111;
+    color: #fff;
+}
+
+.fit-panel {
+    animation: fadeIn 0.25s ease-out;
+}
+
+.fit-pitch {
+    font-size: 1.125rem;
+    font-weight: 500;
+    line-height: 1.55;
+    letter-spacing: -0.01em;
+    color: #111;
+    max-width: 580px;
+    margin-bottom: 1.75rem;
+}
+
+.fit-proof {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1.25rem;
+    padding: 1.25rem 0;
+    border-top: 1px solid #eee;
+    border-bottom: 1px solid #eee;
+    margin-bottom: 1.5rem;
+}
+
+.fit-proof dt {
+    font-size: 1.5rem;
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    color: #800020;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.2;
+}
+
+.fit-proof dd {
+    margin-top: 0.3rem;
+    font-size: 0.8125rem;
+    color: #777;
+    line-height: 1.45;
+}
+
+.fit-work {
+    list-style: none;
+    margin-bottom: 1.75rem;
+}
+
+.fit-work-item {
+    display: grid;
+    gap: 0.15rem;
+    padding: 0.9rem 0;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.fit-work-name {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #111;
+}
+
+.fit-work-item:hover .fit-work-name {
+    text-decoration: underline;
+    text-underline-offset: 3px;
+    text-decoration-color: #ccc;
+}
+
+.fit-badge {
+    display: inline-block;
+    margin-left: 0.35rem;
+    font-size: 0.625rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: #800020;
+    vertical-align: 0.15em;
+}
+
+.fit-work-outcome {
+    font-size: 0.875rem;
+    color: #888;
+    line-height: 1.55;
+}
+
+.fit-cta {
+    display: inline-flex;
+    gap: 0.4rem;
+    font-size: 1rem;
+    font-weight: 500;
+    color: #800020;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+    text-decoration-color: rgba(128, 0, 32, 0.35);
+    transition: text-decoration-color 0.15s;
+}
+
+.fit-cta:hover {
+    text-decoration-color: #800020;
+}
+
+/* Call to action at the foot of each project page */
+.pp-cta {
+    margin-top: 3.5rem;
+    padding-top: 1.5rem;
+    border-top: 1px solid #eee;
+}
+
+.pp-cta p {
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    margin-bottom: 0.35rem;
+}
+
+.pp-cta-link {
+    font-size: 0.95rem;
+    font-weight: 500;
+    color: #800020;
+}
+
+.pp-cta-link:hover {
+    text-decoration: underline;
+    text-underline-offset: 3px;
 }
 
 section {
@@ -766,6 +979,31 @@ section {
 
     .contact-row {
         grid-template-columns: 1fr;
+    }
+
+    .fit-title {
+        font-size: 1.5rem;
+    }
+
+    .fit-proof {
+        grid-template-columns: 1fr;
+        gap: 0.9rem;
+    }
+
+    .fit-proof div {
+        display: flex;
+        align-items: baseline;
+        gap: 0.75rem;
+    }
+
+    .fit-proof dt {
+        flex: 0 0 7.75rem;
+        font-size: 1.2rem;
+        white-space: nowrap;
+    }
+
+    .fit-proof dd {
+        margin-top: 0;
     }
 
     .projects {

@@ -86,6 +86,128 @@ window.PROJECTS = [
                 ]
             },
             {
+                slug: "outbound-email-infrastructure",
+                name: "Multi-Client Outbound Email Infrastructure",
+                year: "2025–2026",
+                status: "In production",
+                constraint: "Scale",
+                outcome: "770 live mailboxes across 390 domains and 37 client workspaces, kept warm and sending.",
+                tagline: "The sending layer behind outbound for dozens of client accounts: domains, mailboxes, authentication, warm-up and allocation.",
+                detail: "I own the infrastructure that every outbound campaign runs on: buying and configuring domains, provisioning Google Workspace mailboxes, setting up SPF, DKIM and DMARC, connecting everything to the sending platform, and managing warm-up, limits and per-campaign allocation. It grows by roughly 100 mailboxes a month as four to five new clients onboard. The work is mostly about what happens when something breaks: diagnosing authentication failures, recovering disabled warm-ups, catching domain renewals before they lapse, and finding where a campaign's throughput is actually capped.",
+                highlights: [
+                    "770 active mailboxes, 390 domains, 37 client workspaces; ~1,250 mailboxes provisioned over time",
+                    "DNS authentication (SPF, DKIM, DMARC), warm-up schedules, sending limits and windows",
+                    "Tag-based mailbox allocation so campaigns can be re-pointed without touching every account",
+                    "Auto-renewal safeguards after an expired domain took a campaign offline",
+                    "Diagnosed a campaign projected to take ten days to reach 248 recipients and fixed the throughput bottleneck",
+                    "Wrote the provisioning SOP and designed an AI-assisted version with human approval checkpoints"
+                ],
+                tags: ["Google Workspace", "DNS", "Instantly", "Deliverability"],
+                link: { label: "View", url: "" },
+                updates: []
+            },
+            {
+                slug: "reply-routing",
+                name: "Outbound Reply Routing",
+                year: "2026",
+                status: "In production",
+                constraint: "Routing",
+                outcome: "Replies from outbound land on the right record with the right next step, without a person reading each one.",
+                tagline: "Connects outbound replies back to prospect and campaign records, and routes them by context.",
+                detail: "Outbound replies used to arrive in an inbox and get interpreted and copied across by hand. This integration takes each reply from the sending platform and Gmail, captures the campaign and thread identifiers, matches the sender's email to their social profile, tells a brand-new opt-in apart from a returning contact, and routes it accordingly. When a reply contains a shipping address, it extracts it and passes it to fulfilment. It is the same shape of problem as inbound lead routing and CRM sync in B2B.",
+                highlights: [
+                    "Instantly + Gmail integration capturing campaign, thread and message IDs",
+                    "Matches reply emails to existing prospect records across systems",
+                    "Separates new opt-ins from reactivations so each gets the right next step",
+                    "AI extraction of shipping details from free-text replies into fulfilment"
+                ],
+                tags: ["Instantly", "Gmail API", "Integrations", "AI Extraction"],
+                link: { label: "View", url: "" },
+                updates: []
+            },
+            {
+                slug: "spine",
+                name: "Spine: One Identity Layer Across Four Apps",
+                year: "2026",
+                status: "Production pilot",
+                constraint: "Integrity",
+                outcome: "Four internal apps now agree on who a creator is, with 1,083 affiliate conversions reconciled and no duplicates on replay.",
+                tagline: "A shared identity layer so separate internal apps stop creating conflicting records of the same person.",
+                detail: "Discovery, vetting, content reporting and affiliate data each kept their own records of the same creators, so the same person could exist four times and attribution broke whenever someone changed their username. Spine separates a platform account (an Instagram handle, a TikTok handle) from the person behind it, and only links accounts to a person when there is evidence of ownership. Every app checks Spine before creating a record, reuses what already exists, and keeps confirmed and unconfirmed links apart so two different people are never merged by accident.",
+                highlights: [
+                    "Account-versus-person model with evidence-backed linking rules",
+                    "Look-up-before-create across all four apps, so records are reused rather than duplicated",
+                    "Safeguards against wrongly merging different people; confirmed and unconfirmed links kept separate",
+                    "Client-scoped affiliate associations so one client's data never leaks into another's",
+                    "Controlled rollout on live records: 24 accounts auto-linked, 41 content pieces and 1,083 conversions reconciled",
+                    "Replay-tested for idempotency: re-running ingestion produced no duplicates"
+                ],
+                tags: ["PostgreSQL", "Identity Resolution", "Data Modelling", "Integration Testing"],
+                link: { label: "View", url: "" },
+                updates: []
+            },
+            {
+                slug: "qualification-model",
+                name: "A Model That Learns What a Campaign Manager Will Accept",
+                year: "2026",
+                status: "Early results",
+                constraint: "Quality",
+                outcome: "On its first brief, the model's top picks were accepted 31% of the time against an 11% baseline (2.8×).",
+                tagline: "A qualification model trained on past human vetting decisions, so sourcing effort goes to creators who will actually be approved.",
+                detail: "Most sourced creators were rejected at the final review, which meant most vetting time was wasted. The model uses the history of human accept and reject decisions, plus a few hand-picked seed profiles per campaign, to score new candidates. It runs in shadow mode first, scoring without affecting anything in production, under universal safety rules and campaign-specific restrictions. I defined the success metric up front: the campaign manager's acceptance rate. On the first campaign tested, the model's top quarter of candidates was accepted at 31% against an 11% baseline. That is one brief so far, not a general result, and the next step is to repeat it across campaigns and tie qualification to downstream campaign results.",
+                highlights: [
+                    "Success metric defined before building: campaign-manager acceptance rate",
+                    "Training signal assembled from historical vetting decisions across apps and spreadsheets",
+                    "Shadow-mode scoring and staged rollout before any automated decision reaches production",
+                    "First brief: 11% → 31% acceptance for the model's top 25% (2.8×, +20 points)",
+                    "Evaluating open-source vision models and video-native analysis beyond frame sampling"
+                ],
+                tags: ["Machine Learning", "Human-in-the-Loop", "Evaluation", "Multimodal AI"],
+                link: { label: "View", url: "" },
+                updates: []
+            },
+            {
+                slug: "discovery-team-leadership",
+                name: "Taking Over and Redesigning a Discovery Department",
+                year: "2026",
+                status: "Ongoing",
+                constraint: "Throughput",
+                outcome: "Took over a 7-person team serving 20+ campaigns and rebuilt how work is planned, assigned and measured.",
+                tagline: "Leading the team that sources and vets creators for every campaign, with a mandate to automate most of it.",
+                detail: "I inherited a distributed team of seven doing creator discovery and vetting across 18+ concurrent client campaigns, roughly 70,000 profiles a month. I started with structured handover interviews and a full process audit, documented knowledge that only lived in people's heads, and mapped the operation end to end, from campaign brief to qualified creator delivered. From there I set up central work tracking with clear task ownership, assigned work by campaign complexity and individual strength, extended planning from two-week cycles to multi-month visibility, and standardised daily progress reporting. The same map decides what gets automated and what stays with human judgment. The Creator Discovery Platform is the system that came out of it.",
+                highlights: [
+                    "7-person distributed team, 18+ concurrent campaigns, ~70,000 profiles a month",
+                    "Handover interviews, process audit and documentation of undocumented knowledge",
+                    "Central tracking with task-level ownership and per-person workload views",
+                    "Forward planning beyond two-week cycles, so multi-month demand is visible early",
+                    "Separated work suited to automation from work that needs judgment, with human oversight built in",
+                    "One-to-ones, skills-gap assessment and training"
+                ],
+                tags: ["Leadership", "Process Design", "Resource Planning", "Operations"],
+                link: { label: "Read the platform case study", url: "creator-discovery-platform.html" },
+                updates: []
+            },
+            {
+                slug: "ai-adoption",
+                name: "Getting a Non-Technical Team Building With AI",
+                year: "2026",
+                status: "Ongoing",
+                constraint: "Adoption",
+                outcome: "Colleagues outside engineering now run and improve their own Claude Code workflows.",
+                tagline: "Training teams to move from ad-hoc prompting to structured, reusable AI workflows.",
+                detail: "I introduced Claude Code to colleagues who don't write code and taught them to set up structured workspaces: project context files, persistent instructions, and reusable skills that ask clarifying questions before running. For the marketing team's account-based outreach, I turned their research and outreach instructions into reusable workflows and showed six parallel agents researching six target brands and building a personalised landing page for each at the same time. I also ran company-wide workshops on the systems the business runs on, so people could fix recurring problems without escalating them.",
+                highlights: [
+                    "Structured AI workspaces: context files, persistent instructions, reusable skills",
+                    "Six parallel agents researching six brands and building six personalised landing pages at once",
+                    "Account-based outreach workflow handed over for the team to run and improve on its own",
+                    "Company-wide workshops on spreadsheet systems and time-tracking",
+                    "Model selection and cost reviews for organisation-wide AI use"
+                ],
+                tags: ["Claude Code", "Training", "Change Management", "ABM"],
+                link: { label: "View", url: "" },
+                updates: []
+            },
+            {
                 slug: "operations-metrics-dashboard",
                 name: "Operations Metrics Dashboard",
                 year: "2026",
@@ -109,12 +231,14 @@ window.PROJECTS = [
                 name: "Email Enrichment Pipeline",
                 year: "2026",
                 constraint: "Cost",
-                outcome: "Finds contact emails from free sources first and paid databases last.",
+                outcome: "Checks owned and free sources before paying, to cut reliance on a ~$2,000/month enrichment tool.",
                 tagline: "A self-feeding profiles database that finds contact emails through a scraping waterfall.",
                 detail: "A profiles database fed passively by scraping, with a cost-ordered enrichment waterfall that only escalates to paid sources when the cheaper ones come up empty. Built to cut reliance on expensive third-party email databases while growing an owned data asset over time.",
                 highlights: [
                     "Four-step waterfall: scrape → site-from-link scrape → secondary scraper → paid DB last",
                     "Replaced paid email-database subscriptions",
+                    "Follower-data coverage raised from 63.3% to 71.4% after a provider refresh",
+                    "Sized for 30–40k email lookups a month",
                     "Profiles database grows passively from every run",
                     "Reached ~90% complete and in active use"
                 ],

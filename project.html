@@ -26,7 +26,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css">
+    <link rel="stylesheet" href="css/styles.css?v=12">
 </head>
 
 <body>
@@ -42,7 +42,7 @@
         </article>
     </main>
 
-    <script src="js/projects.js"></script>
+    <script src="js/projects.js?v=8"></script>
     <script>
         (function renderProjectPage() {
             const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -83,13 +83,23 @@
             root.innerHTML = `
                 <a class="back-link" href="index.html#tab=projects">&larr; All projects</a>
                 <h1 class="pp-title">${esc(p.name)}</h1>
-                ${p.year ? `<p class="pp-meta">${esc(p.year)}</p>` : ''}
+                ${p.year || p.status ? `<p class="pp-meta">${[p.year, p.status].filter(Boolean).map(esc).join(' · ')}</p>` : ''}
                 <p class="pp-tagline">${esc(p.tagline || '')}</p>
                 <p class="pp-detail">${esc(p.detail || '')}</p>
                 ${p.highlights && p.highlights.length ? `<ul class="project-highlights">${p.highlights.map(h => `<li>${esc(h)}</li>`).join('')}</ul>` : ''}
                 ${tags ? `<div class="project-tags">${tags}</div>` : ''}
                 ${link}
-                ${updates}`;
+                ${updates}
+                <aside class="pp-cta">
+                    <p>Have a problem shaped like this one?</p>
+                    <a class="pp-cta-link" href="index.html#contact" data-project="${esc(p.slug)}">Tell me what you're working on &rarr;</a>
+                </aside>`;
+            root.querySelector('.pp-cta-link').addEventListener('click', () => {
+                try {
+                    if (window.gtag) gtag('event', 'project_cta', { project: p.slug });
+                    if (window.umami && umami.track) umami.track('project_cta', { project: p.slug });
+                } catch (e) { }
+            });
         })();
     </script>
 </body>
