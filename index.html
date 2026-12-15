@@ -59,9 +59,9 @@
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Instrument+Serif&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css?v=14">
+    <link rel="stylesheet" href="css/styles.css?v=15">
 </head>
 
 <body>
@@ -95,36 +95,21 @@
                     Augmentum Media I lead a 7-person creator discovery team supporting 20+ influencer marketing
                     campaigns, and build the systems that make it run.</p>
                 <div class="hero-actions">
-                    <a class="hero-cta" href="#fit" data-cta="fit">See if we're a fit <span aria-hidden="true">&darr;</span></a>
+                    <a class="hero-cta" href="#fit" data-cta="fit">See if we're a fit <span aria-hidden="true">&rarr;</span></a>
                     <a class="hero-secondary" href="#contact" data-cta="contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
                 </div>
                 <p class="building-line">Building <a href="https://pantheonadvertising.com" target="_blank" rel="noopener">Pantheon</a> &rarr;</p>
             </section>
 
-            <!-- "See if we're a fit": questions go to the fit-chat Supabase function (js/fit-chat.js);
-                 the role picker below it reads js/roles.js -->
+            <!-- "Ask me anything": the line below opens a blurred overlay (#ask-dialog) where questions go to the
+                 fit-chat Supabase function (js/fit-chat.js); the role picker below it reads js/roles.js -->
             <section id="fit" class="fit" aria-labelledby="fit-title">
-                <h2 class="fit-title" id="fit-title">See if we're a fit</h2>
-                <p class="fit-intro">Ask whether I've done the kind of work you need. Answers come from a detailed record of my projects.</p>
-
-                <form class="ask-form" id="ask-form">
-                    <label class="sr-only" for="ask-input">Your question</label>
-                    <input id="ask-input" name="question" type="text" maxlength="500" autocomplete="off"
-                        placeholder="e.g. Has Aaron built lead routing?" required>
-                    <button type="submit" class="ask-send" id="ask-send">Ask</button>
-                </form>
-                <div class="ask-suggestions" id="ask-suggestions">
-                    <button type="button" class="ask-chip">Has Aaron run cold email infrastructure at scale?</button>
-                    <button type="button" class="ask-chip">Has Aaron managed a team?</button>
-                    <button type="button" class="ask-chip">Has Aaron built internal tools with AI?</button>
-                    <button type="button" class="ask-chip">Does Aaron know Clay and data enrichment?</button>
-                </div>
-
-                <div class="ask-thread" id="ask-thread" aria-live="polite"></div>
-                <div class="ask-handoff" id="ask-handoff" hidden>
-                    <a href="#contact" class="fit-cta" id="ask-handoff-link">Send this conversation to Aaron <span aria-hidden="true">&rarr;</span></a>
-                </div>
-                <p class="ask-note">Questions and answers are saved so I can see what people ask and improve the answers.</p>
+                <h2 class="ask-line-title" id="fit-title">Ask me anything.</h2>
+                <button type="button" class="ask-trigger" id="ask-open" aria-haspopup="dialog" aria-controls="ask-dialog">
+                    <span class="sr-only">Ask a question about my work</span>
+                    <span class="ask-ticker" aria-hidden="true"><span class="ask-ticker-track" id="ask-ticker"></span></span>
+                </button>
+                <p class="ask-sub">Whether I've done the kind of work you need, how I'd approach it, what I've built. Answers come from a detailed record of my projects.</p>
 
                 <details class="fit-browse">
                     <summary class="project-more-title">Or browse my work by role</summary>
@@ -182,6 +167,38 @@
             </section>
         </div>
     </main>
+
+
+    <!-- "Ask me anything" overlay, opened from #ask-open and the hero button (js/fit-chat.js) -->
+    <div class="ask-overlay" id="ask-dialog" role="dialog" aria-modal="true" aria-labelledby="ask-dialog-title" hidden>
+        <div class="ask-panel">
+            <p class="ask-panel-title" id="ask-dialog-title">Ask me anything.</p>
+            <button type="button" class="ask-close" id="ask-close" aria-label="Close">
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+            </button>
+            <div class="ask-scroll" id="ask-scroll">
+                <div class="ask-empty" id="ask-suggestions">
+                    <p class="ask-empty-lead">Ask in your own words, or start with one of these.</p>
+                    <button type="button" class="ask-chip">Has Aaron run cold email infrastructure at scale?</button>
+                    <button type="button" class="ask-chip">Has Aaron managed a team?</button>
+                    <button type="button" class="ask-chip">Has Aaron built internal tools with AI?</button>
+                    <button type="button" class="ask-chip">Does Aaron know Clay and data enrichment?</button>
+                </div>
+                <div class="ask-thread" id="ask-thread" aria-live="polite"></div>
+                <div class="ask-handoff" id="ask-handoff" hidden>
+                    <a href="#contact" class="fit-cta" id="ask-handoff-link">Send this conversation to Aaron <span aria-hidden="true">&rarr;</span></a>
+                </div>
+            </div>
+            <form class="ask-form" id="ask-form">
+                <label class="sr-only" for="ask-input">Your question</label>
+                <input id="ask-input" name="question" type="text" maxlength="500" autocomplete="off" placeholder="Ask me..." required>
+                <button type="submit" class="ask-send" id="ask-send" aria-label="Send">
+                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg>
+                </button>
+            </form>
+            <p class="ask-note">Questions and answers are saved so I can see what people ask and improve the answers.</p>
+        </div>
+    </div>
 
     <script src="js/projects.js?v=8"></script>
     <script src="js/roles.js?v=1"></script>
@@ -298,6 +315,9 @@
             if (a.dataset.cta === 'contact') {
                 e.preventDefault();
                 window.openContact && window.openContact({});
+            } else if (a.dataset.cta === 'fit' && window.openAsk) {
+                e.preventDefault();
+                window.openAsk(a);
             }
         }));
 
@@ -349,7 +369,7 @@
     </script>
     <script src="js/local-time.js?v=3"></script>
     <script src="js/contact.js?v=4"></script>
-    <script src="js/fit-chat.js?v=1"></script>
+    <script src="js/fit-chat.js?v=2"></script>
 </body>
 
 </html>
