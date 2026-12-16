@@ -6,7 +6,7 @@
 import { createClient } from "npm:@supabase/supabase-js@2.49.4";
 import { KNOWLEDGE } from "./knowledge.ts";
 
-const MODEL = Deno.env.get("OPENAI_MODEL") ?? "gpt-5-mini";
+const MODEL = Deno.env.get("OPENAI_MODEL") ?? "gpt-6.1-terra";
 const ALLOWED_ORIGINS = new Set([
   "https://aarontabi.com",
   "https://www.aarontabi.com",
