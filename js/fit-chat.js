@@ -1,5 +1,4 @@
-// "Ask me anything": a line on Home (#ask-open) with drifting example questions. Clicking it, or the
-// hero's "See if we're a fit", opens a blurred overlay (#ask-dialog). Questions go to the fit-chat
+// "Ask me anything": a line on Home (#ask-open) with drifting example questions. Clicking it opens a blurred overlay (#ask-dialog). Questions go to the fit-chat
 // Supabase Edge Function (supabase/functions/fit-chat), which answers and logs every question and
 // answer to the fit_chat_logs table. Visitors can pass the conversation to the contact form.
 (function fitChat() {
