@@ -61,7 +61,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 
-    <link rel="stylesheet" href="css/styles.css?v=17">
+    <link rel="stylesheet" href="css/styles.css?v=18">
 </head>
 
 <body>
@@ -94,20 +94,19 @@
                 <p class="statement-body">I work at the intersection of operations, systems, data, revenue and AI. At
                     Augmentum Media I lead a 7-person creator discovery team supporting 20+ influencer marketing
                     campaigns, and build the systems that make it run.</p>
-                <div class="hero-actions">
-                    <a class="hero-cta" href="#contact" data-cta="contact">Get in touch <span aria-hidden="true">&rarr;</span></a>
+                <div class="ask-line">
+                    <h2 class="ask-line-title" id="fit-title">Ask me anything.</h2>
+                    <button type="button" class="ask-trigger" id="ask-open" aria-haspopup="dialog" aria-controls="ask-dialog">
+                        <span class="sr-only">Ask a question about my work</span>
+                        <span class="ask-ticker" aria-hidden="true"><span class="ask-ticker-track" id="ask-ticker"></span></span>
+                    </button>
                 </div>
                 <p class="building-line">Building <a href="https://pantheonadvertising.com" target="_blank" rel="noopener">Pantheon</a> &rarr;</p>
             </section>
 
-            <!-- "Ask me anything": the line below opens a blurred overlay (#ask-dialog) where questions go to the
+            <!-- "Ask me anything": the line in the hero opens a blurred overlay (#ask-dialog) where questions go to the
                  fit-chat Supabase function (js/fit-chat.js); the role picker below it reads js/roles.js -->
-            <section id="fit" class="fit" aria-labelledby="fit-title">
-                <h2 class="ask-line-title" id="fit-title">Ask me anything.</h2>
-                <button type="button" class="ask-trigger" id="ask-open" aria-haspopup="dialog" aria-controls="ask-dialog">
-                    <span class="sr-only">Ask a question about my work</span>
-                    <span class="ask-ticker" aria-hidden="true"><span class="ask-ticker-track" id="ask-ticker"></span></span>
-                </button>
+            <section id="fit" class="fit" aria-label="Browse my work by role">
                 <details class="fit-browse">
                     <summary class="project-more-title">Or browse my work by role</summary>
                     <div class="fit-roles" id="fit-roles" role="tablist" aria-label="Role"></div>

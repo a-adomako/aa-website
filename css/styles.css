@@ -226,49 +226,12 @@ main {
     text-decoration-color: #800020;
 }
 
-/* Hero calls to action */
-.hero-actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 0.75rem 1.5rem;
-    margin-top: 2rem;
-}
-
-.hero-cta {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #fff;
-    background: #111;
-    border-radius: 999px;
-    padding: 0.7rem 1.35rem;
-    transition: opacity 0.15s;
-}
-
-.hero-cta:hover {
-    opacity: 0.85;
-}
-
-.hero-secondary {
-    font-size: 0.95rem;
-    font-weight: 500;
-    color: #666;
-    transition: color 0.15s;
-}
-
-.hero-secondary:hover {
-    color: #111;
-}
-
 /* ========================================
    Role picker ("What are you hiring for?")
    ======================================== */
 
 .fit {
-    padding: 2rem 0 5rem;
+    padding: 0 0 4rem;
     scroll-margin-top: 80px;
 }
 
@@ -414,12 +377,17 @@ main {
 }
 
 /* "Ask me anything": a single line on the page that opens a blurred overlay */
+.ask-line {
+    margin-top: 2.5rem;
+    max-width: 640px;
+}
+
 .ask-line-title {
-    font-size: clamp(1.75rem, 4vw, 2.5rem);
-    font-weight: 500;
-    line-height: 1.1;
-    letter-spacing: -0.03em;
-    margin-bottom: 0.75rem;
+    font-size: 1.25rem;
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+    margin-bottom: 0.25rem;
 }
 
 .ask-trigger {
@@ -817,7 +785,7 @@ body.ask-locked {
 }
 
 .fit-browse {
-    margin-top: 1.75rem;
+    margin-top: 0;
 }
 
 .fit-browse[open] .project-more-title {
