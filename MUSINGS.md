@@ -27,7 +27,7 @@ npm install        # first time only
 npm run preview    # opens http://localhost:8080/musings/
 ```
 
-Preview shows drafts and the sample musings, each with a banner. Nothing in preview is published.
+Preview also shows drafts and any test musings (`sample: true`), each with a banner. Nothing in preview is published.
 
 If preview prints "Image resizing is off", your Node install can't load the image library. Pages still build with the original images. Running it with Homebrew's Node (`/opt/homebrew/bin/node`) avoids this on this Mac.
 
@@ -67,7 +67,7 @@ There is no separate `musing_view` event, because both tools already count page 
 
 ## Sample content
 
-`content/musings/sample-published-musing.md`, `sample-draft-musing.md` and `musings/images/sample-image.png` are test content. They have `sample: true`, so they never appear on the live site. Delete them whenever you like.
+The two sample musings were deleted in December 2026. To test a layout without publishing, add `sample: true` to a musing's frontmatter: it then appears only in local preview, never on the live site, even when its status is Published. `musings/images/sample-image.png` is left over from the samples and is unused, so it can be deleted.
 
 ## Content format
 
