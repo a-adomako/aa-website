@@ -31,6 +31,12 @@ Preview shows drafts and the sample musings, each with a banner. Nothing in prev
 
 If preview prints "Image resizing is off", your Node install can't load the image library. Pages still build with the original images. Running it with Homebrew's Node (`/opt/homebrew/bin/node`) avoids this on this Mac.
 
+## Chapters and back to top
+
+Each `##` heading in a musing becomes a chapter. When a musing has three or more, a rail of short lines appears beside the article, one line per chapter, with the chapter being read highlighted. Hovering it (or tapping it on a phone) shows the chapter names, and choosing one jumps there and updates the address bar, so a chapter can be linked directly. Use the editor's heading style for section titles, not bold text, or they won't appear. `###` subheadings are not listed.
+
+A back-to-top button appears once a reader reaches the end of the article.
+
 ## Edit or unpublish
 
 - **Edit:** change it in Pages CMS and save. Set **Last updated** for meaningful revisions.
@@ -54,6 +60,8 @@ Umami and GA4 record page views, referrers (including LinkedIn and search engine
 | `musing_share` | A share button is used (`method`: `linkedin` or `copy`) |
 | `musing_related_click` | A "More musings" link is clicked |
 | `musing_cta_click` | "See my projects", "Get in touch" or "Join the discussion on LinkedIn" is clicked |
+| `musing_chapter_click` | A chapter is chosen in the side chapter rail (`chapter`: its number, from 1) |
+| `musing_back_to_top` | The back-to-top button is used |
 
 There is no separate `musing_view` event, because both tools already count page views per URL.
 

@@ -425,6 +425,236 @@
     color: #888;
 }
 
+/* Chapter rail (built by js/musings.js from the article's h2 headings) */
+.prose h2 {
+    scroll-margin-top: 104px;
+}
+
+.prose h2:focus {
+    outline: none;
+}
+
+.musing-toc {
+    position: fixed;
+    top: 50%;
+    left: 1.25rem;
+    z-index: 50;
+    transform: translateY(-50%);
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.25s, visibility 0.25s;
+}
+
+.musing-toc.is-visible {
+    opacity: 1;
+    visibility: visible;
+}
+
+.musing-toc ol {
+    list-style: none;
+    max-height: calc(100vh - 140px);
+    overflow: hidden;
+    padding: 0.625rem 0.75rem;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    transition: background 0.2s, box-shadow 0.2s, border-color 0.2s;
+}
+
+.musing-toc a {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.75rem;
+    padding: 4px 0;
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    color: #888;
+    transition: color 0.15s;
+}
+
+.musing-toc-line {
+    flex: none;
+    display: flex;
+    align-items: center;
+    width: 24px;
+    height: 1.35em;
+}
+
+.musing-toc-line::before {
+    content: "";
+    width: 12px;
+    height: 2px;
+    border-radius: 1px;
+    background: #d6d6d6;
+    transition: width 0.2s, background 0.2s;
+}
+
+.musing-toc a:hover .musing-toc-line::before {
+    width: 18px;
+    background: #888;
+}
+
+.musing-toc a.is-active .musing-toc-line::before {
+    width: 24px;
+    background: #800020;
+}
+
+.musing-toc-label {
+    width: 0;
+    height: 1.35em;
+    overflow: hidden;
+    white-space: nowrap;
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.musing-toc:focus-within ol,
+.musing-toc.is-open ol {
+    overflow-y: auto;
+    background: #fff;
+    border-color: #eee;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+}
+
+.musing-toc:focus-within .musing-toc-label,
+.musing-toc.is-open .musing-toc-label {
+    width: 250px;
+    height: auto;
+    white-space: normal;
+    opacity: 1;
+}
+
+.musing-toc a:hover,
+.musing-toc a.is-active {
+    color: #111;
+}
+
+.musing-toc a:focus-visible {
+    outline: 2px solid #800020;
+    outline-offset: 2px;
+    border-radius: 4px;
+}
+
+/* Hover preview only where there is a real pointer; touch screens open the list with a tap. */
+@media (hover: hover) {
+    .musing-toc:hover ol {
+        overflow-y: auto;
+        background: #fff;
+        border-color: #eee;
+        box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+    }
+
+    .musing-toc:hover .musing-toc-label {
+        width: 250px;
+        height: auto;
+        white-space: normal;
+        opacity: 1;
+    }
+}
+
+/* No side margin on narrower screens: the rail moves to the right edge, lines first, and a tap opens it. */
+@media (max-width: 1100px) {
+    .musing-toc {
+        left: auto;
+        right: 0;
+    }
+
+    .musing-toc ol {
+        padding: 0.5rem 6px 0.5rem 4px;
+    }
+
+    .musing-toc:focus-within ol,
+    .musing-toc.is-open ol {
+        padding: 0.5rem 8px 0.5rem 0.875rem;
+    }
+
+    .musing-toc a {
+        flex-direction: row-reverse;
+        padding: 5px 0;
+    }
+
+    .musing-toc-line {
+        width: 10px;
+        justify-content: flex-end;
+    }
+
+    .musing-toc-line::before {
+        width: 6px;
+        background: #c4c4c4;
+    }
+
+    .musing-toc a:hover .musing-toc-line::before {
+        width: 8px;
+    }
+
+    .musing-toc a.is-active .musing-toc-line::before {
+        width: 10px;
+    }
+
+    .musing-toc:focus-within .musing-toc-label,
+    .musing-toc.is-open .musing-toc-label {
+        width: min(250px, calc(100vw - 5rem));
+    }
+}
+
+@media (max-width: 1100px) and (hover: hover) {
+    .musing-toc:hover ol {
+        padding: 0.5rem 8px 0.5rem 0.875rem;
+    }
+
+    .musing-toc:hover .musing-toc-label {
+        width: min(250px, calc(100vw - 5rem));
+    }
+}
+
+/* Back to top */
+.musing-top {
+    position: fixed;
+    right: 1.5rem;
+    bottom: 1.5rem;
+    z-index: 50;
+    display: grid;
+    place-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid #e5e5e5;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.95);
+    color: #111;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    cursor: pointer;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s, visibility 0.2s, background 0.15s;
+}
+
+.musing-top.is-visible {
+    opacity: 1;
+    visibility: visible;
+    transform: none;
+}
+
+.musing-top:hover {
+    background: #f3f3f3;
+}
+
+.musing-top:focus-visible {
+    outline: 2px solid #800020;
+    outline-offset: 3px;
+}
+
+@media (max-width: 600px) {
+    /* The header wraps to two rows here (about 108px tall) */
+    .prose h2 {
+        scroll-margin-top: 132px;
+    }
+
+    .musing-top {
+        right: 1rem;
+        bottom: 1rem;
+    }
+}
+
 /* Tracked links page */
 .musing-links-list {
     list-style: none;
