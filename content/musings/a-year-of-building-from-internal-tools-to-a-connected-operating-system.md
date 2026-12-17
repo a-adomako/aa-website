@@ -4,8 +4,6 @@ description: "What I built at Augmentum Media in 2026, month by month: from repl
 status: published
 date: 2026-12-17
 ---
-**A Year of Building: From Internal Tools to a Connected Operating System**
-
 I've built quite a few things at Augmentum Media in 2026. Some out of curiosity, some out of frustration with existing processes, and others because the way we were doing things simply wouldn't scale.
 
 One of the more interesting challenges of working at a growing agency is figuring out how to increase its capabilities without introducing a proportional increase in operational complexity.
@@ -14,7 +12,7 @@ Sometimes the answer is redesigning a process. Sometimes it's building software.
 
 I went through my notes from the past 12 months and put together some of the more interesting things I worked on, along with a few things I learnt along the way.
 
-**January — Rethinking how the agency operates**
+## January — Rethinking how the agency operates
 
 I started the year working with Aditya to redesign how the agency operates, moving towards a pod structure that gives smaller teams ownership of a portfolio of clients.
 
@@ -24,7 +22,7 @@ Centralising everything into a single system gave us better visibility into what
 
 Not particularly complicated from a technical standpoint, but an important foundation for much of what I would build later in the year.
 
-**February — Learning to build things people actually use**
+## February — Learning to build things people actually use
 
 I built a program that mapped campaigns and team capacity across pods, accounting for workload, seniority and existing client relationships.
 
@@ -36,7 +34,7 @@ The system worked, but it was cumbersome to use. I learnt quite quickly that not
 
 It's a lesson that has influenced pretty much everything I've built since.
 
-**March — Making operations more measurable**
+## March — Making operations more measurable
 
 We rolled out the new pod structure across the agency.
 
@@ -46,7 +44,7 @@ I also automated bulk Shopify order creation for creator gifting, replacing a pr
 
 To do this properly, I had to understand the existing process inside out. Something I've come to appreciate is that understanding a business process is often more difficult than building the technology that automates it.
 
-**April — Doing more with the data we already had**
+## April — Doing more with the data we already had
 
 I built a creator data enrichment pipeline that leveraged our existing database of over 110,000 creator profiles.
 
@@ -58,7 +56,7 @@ I also experimented with computer vision, analysing over 1,000 creator videos to
 
 This was one of my earlier experiments with using machine learning to solve a practical business problem.
 
-**May — Management and data infrastructure**
+## May — Management and data infrastructure
 
 I took over the creator discovery department with the objective of improving its speed, efficiency and automating a significant portion of its operations.
 
@@ -70,7 +68,7 @@ The system automatically extracted and normalised campaign data from Google Shee
 
 Another scrappy V1, but the underlying infrastructure opened up some interesting possibilities for how we could use campaign data.
 
-**June — Building the Augmentum Discovery Platform**
+## June — Building the Augmentum Discovery Platform
 
 I built the first version of what would become the Augmentum Discovery Platform (ADP) in roughly three days.
 
@@ -84,7 +82,7 @@ The objective was to understand how much work the team could realistically deliv
 
 I particularly enjoyed applying a concept from an entirely different discipline to an operational problem.
 
-**July — Moving beyond spreadsheets**
+## July — Moving beyond spreadsheets
 
 We officially launched ADP, replacing a collection of spreadsheets with a centralised platform for discovery requests, task allocation, creator vetting, data enrichment and exports.
 
@@ -94,7 +92,7 @@ It also meant that every interaction with the platform could potentially generat
 
 I ran a company-wide workshop on using Claude effectively, covering the importance of context, specification and iteration when working with AI models.
 
-**August — The economics of AI and internal technology**
+## August — The economics of AI and internal technology
 
 I rebuilt part of our data enrichment infrastructure, reducing our Clay-related monthly costs by approximately 83%.
 
@@ -104,7 +102,7 @@ I also spent a good portion of the month figuring out how to improve the accurac
 
 Getting an AI model to make a decision is relatively easy. Getting it to consistently make the right decision, at scale, at an economically viable cost, is a different problem altogether.
 
-**September — Building Argus**
+## September — Building Argus
 
 A third-party platform changed its file naming convention, causing inaccuracies in our content reporting across multiple client campaigns.
 
@@ -129,7 +127,7 @@ Sometimes the underlying system needs to be reconsidered entirely.
 
 I also built another web application to monitor campaign health, team capacity, client KPIs and performance against targets.
 
-**October — Engineering for scale**
+## October — Engineering for scale
 
 I reduced a process involved in setting up new clients from approximately a week to under five hours.
 
@@ -141,7 +139,7 @@ A task that takes five minutes isn't particularly interesting in isolation. But 
 
 Much of my work around this period involved identifying those opportunities and building systems that could handle increasing volumes of work without requiring a proportional increase in human effort.
 
-**November — Moving deeper into machine learning**
+## November — Moving deeper into machine learning
 
 I built Campaign Intelligence, probably one of the most interesting things I worked on this year.
 
@@ -161,7 +159,7 @@ This opens up some particularly interesting possibilities. Historical content, a
 
 On the operational side, I helped reduce the time it takes for new clients to see their first win from approximately three weeks to one.
 
-**December — Connecting everything together**
+## December — Connecting everything together
 
 I brought all the applications I'd built together into a single platform and started connecting the different systems in a way that allows us to automate increasingly complex parts of campaign delivery.
 
@@ -177,31 +175,31 @@ A creator discovered today could eventually be evaluated using historical perfor
 
 And the more the systems are used, the more valuable that data can become.
 
-**A few things I've learnt**
+## A few things I've learnt
 
 Looking back at the year, I've developed a much deeper appreciation for a few things.
 
-**Usability is just as important as technical capability.**
+### Usability is just as important as technical capability.
 
 It doesn't matter how sophisticated a system is if the people it's built for find it difficult to use. Some of the most valuable improvements I've made involved simplifying interfaces rather than introducing new functionality.
 
-**Understanding the business comes before building the technology.**
+### Understanding the business comes before building the technology.
 
 Spending time understanding how a process works, why it exists and where it breaks often reveals that the obvious technical solution isn't necessarily the right one.
 
-**Businesses are often sitting on more valuable data than they realise.**
+### Businesses are often sitting on more valuable data than they realise.
 
 Every operational decision, transaction and interaction can potentially generate useful data. But there's a significant difference between having data and having the infrastructure to actually make use of it.
 
-**Building internal technology is an economic decision.**
+### Building internal technology is an economic decision.
 
 I'm not particularly interested in building things internally simply because we can. The interesting questions are whether doing so improves our capabilities, reduces costs, gives us greater control or creates an asset that becomes increasingly valuable over time.
 
-**Architecture matters more as systems grow.**
+### Architecture matters more as systems grow.
 
 Building an application that solves an immediate problem is one thing. Building something that remains reliable as usage increases, integrates with other systems and accommodates requirements you haven't anticipated is an entirely different challenge.
 
-**Looking forward to 2027**
+## Looking forward to 2027
 
 At the beginning of 2026, much of my work revolved around improving individual processes.
 
