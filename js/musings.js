@@ -147,7 +147,14 @@
         // The ids are added here, so a shared #chapter link has to be scrolled to once they exist.
         if (location.hash) {
             const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
-            if (target) target.scrollIntoView({ block: 'start' });
+            if (target) {
+                target.scrollIntoView({ block: 'start' });
+                // The web font can reflow the page after this; jump again once it loads, unless the reader has scrolled.
+                const landed = window.scrollY;
+                if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => {
+                    if (Math.abs(window.scrollY - landed) < 2) target.scrollIntoView({ block: 'start' });
+                });
+            }
         }
     }
 
