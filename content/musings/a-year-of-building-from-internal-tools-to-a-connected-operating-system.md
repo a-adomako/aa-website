@@ -1,6 +1,6 @@
 ---
 title: "A Year of Building: From Internal Tools to a Connected Operating System"
-description: A year of building systems for a growing agency
+description: "What I built at Augmentum Media in 2026, month by month: from replacing spreadsheets to a connected platform of AI and machine learning tools, and what I learnt along the way."
 status: published
 date: 2026-12-17
 ---
