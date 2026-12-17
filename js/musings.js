@@ -57,10 +57,10 @@
     const scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
     // Chapter rail: one line per section heading (h2) in the article, shown when there are at least three.
-    // Hover (or tap, on touch screens) reveals the chapter names; the line of the chapter being read is highlighted.
+    // Hover reveals the chapter names; on touch screens, dragging along the rail thumbs through them.
+    // The line of the chapter being read is highlighted.
     const headings = Array.from(article.querySelectorAll('.prose h2'));
     if (headings.length >= 3) {
-        const hoverable = window.matchMedia('(hover: hover)').matches;
         const used = new Set();
         headings.forEach(h => {
             if (!h.id) {
@@ -77,6 +77,15 @@
         toc.setAttribute('role', 'navigation');
         toc.setAttribute('aria-label', 'Chapters');
         const list = document.createElement('ol');
+
+        function goTo(i, smooth) {
+            const h = headings[i];
+            h.scrollIntoView({ behavior: smooth ? scrollBehavior : 'auto', block: 'start' });
+            history.replaceState(null, '', '#' + h.id);
+        }
+
+        // Set after a touch scrub, so the click the browser fires afterwards doesn't jump again.
+        let suppressClick = false;
         const links = headings.map((h, i) => {
             const item = document.createElement('li');
             const link = document.createElement('a');
@@ -85,21 +94,13 @@
             link.innerHTML = '<span class="musing-toc-line" aria-hidden="true"></span><span class="musing-toc-label"></span>';
             link.lastChild.textContent = h.textContent;
             link.addEventListener('click', event => {
-                // On touch screens the first tap opens the list instead of jumping.
-                // event.detail is 0 for keyboard activation, which always jumps.
-                if (!hoverable && event.detail !== 0 && !wasOpen) {
-                    event.preventDefault();
-                    toc.classList.add('is-open');
-                    return;
-                }
                 event.preventDefault();
-                toc.classList.remove('is-open');
-                h.scrollIntoView({ behavior: scrollBehavior, block: 'start' });
+                if (suppressClick) return;
+                goTo(i, true);
                 // Move focus to the chapter, so the list closes and keyboard users continue reading from there.
                 h.setAttribute('tabindex', '-1');
                 h.focus({ preventScroll: true });
-                history.replaceState(null, '', '#' + h.id);
-                track('musing_chapter_click', { musing, chapter: i + 1 });
+                track('musing_chapter_click', { musing, chapter: i + 1, method: 'click' });
             });
             item.appendChild(link);
             list.appendChild(item);
@@ -108,20 +109,68 @@
         toc.appendChild(list);
         document.body.appendChild(toc);
 
-        // Whether the list was already open when this tap began (tapping focuses a link, which opens it too).
-        let wasOpen = false;
-        toc.addEventListener('pointerdown', () => {
-            wasOpen = toc.classList.contains('is-open') || toc.matches(':focus-within');
-        });
-        document.addEventListener('click', event => {
-            if (!toc.contains(event.target)) {
-                toc.classList.remove('is-open');
-                if (toc.contains(document.activeElement)) document.activeElement.blur();
+        // Touch: press the rail and drag up or down to thumb through chapters, like a phone's A–Z index.
+        // The page follows the finger chapter by chapter, and a bubble shows the chapter's name.
+        const bubble = document.createElement('div');
+        bubble.className = 'musing-toc-bubble';
+        bubble.setAttribute('aria-hidden', 'true');
+        document.body.appendChild(bubble);
+
+        let scrubbing = false;
+        let scrubIndex = -1;
+        let bubbleTimer = null;
+
+        function indexAt(y) {
+            let best = 0;
+            let distance = Infinity;
+            links.forEach((link, i) => {
+                const r = link.getBoundingClientRect();
+                const d = Math.abs(y - (r.top + r.bottom) / 2);
+                if (d < distance) { distance = d; best = i; }
+            });
+            return best;
+        }
+
+        function scrubTo(y) {
+            const i = indexAt(y);
+            const r = links[i].getBoundingClientRect();
+            bubble.style.top = (r.top + r.bottom) / 2 + 'px';
+            if (i === scrubIndex) return;
+            if (scrubIndex >= 0) links[scrubIndex].classList.remove('is-scrub');
+            scrubIndex = i;
+            links[i].classList.add('is-scrub');
+            bubble.textContent = headings[i].textContent;
+            goTo(i, false);
+            if (navigator.vibrate) navigator.vibrate(4);
+        }
+
+        function endScrub() {
+            if (!scrubbing) return;
+            scrubbing = false;
+            suppressClick = true;
+            window.setTimeout(() => { suppressClick = false; }, 400);
+            toc.classList.remove('is-scrubbing');
+            if (scrubIndex >= 0) {
+                links[scrubIndex].classList.remove('is-scrub');
+                track('musing_chapter_click', { musing, chapter: scrubIndex + 1, method: 'scrub' });
             }
+            bubbleTimer = window.setTimeout(() => bubble.classList.remove('is-visible'), 700);
+        }
+
+        toc.addEventListener('pointerdown', event => {
+            if (event.pointerType === 'mouse') return;
+            event.preventDefault();
+            scrubbing = true;
+            scrubIndex = -1;
+            try { toc.setPointerCapture(event.pointerId); } catch (e) { }
+            toc.classList.add('is-scrubbing');
+            window.clearTimeout(bubbleTimer);
+            bubble.classList.add('is-visible');
+            scrubTo(event.clientY);
         });
-        document.addEventListener('keydown', event => {
-            if (event.key === 'Escape') toc.classList.remove('is-open');
-        });
+        toc.addEventListener('pointermove', event => { if (scrubbing) scrubTo(event.clientY); });
+        toc.addEventListener('pointerup', endScrub);
+        toc.addEventListener('pointercancel', endScrub);
 
         const header = article.querySelector('.musing-header');
         let active = -1;

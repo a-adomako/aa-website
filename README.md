@@ -15,7 +15,7 @@ Personal site for Aaron Tabi — [aarontabi.com](https://aarontabi.com). Static 
 
 Writing lives in `content/musings/` as Markdown and is published through Pages CMS. See [MUSINGS.md](MUSINGS.md) for how to write, preview, publish and unpublish.
 
-The article page is `_includes/musing.njk` (inside `_includes/musings-base.njk`), styled by `css/musings.css`. `js/musings.js` adds the share buttons, the reading events, the chapter rail (one line per `##` heading, shown when there are three or more) and the back-to-top button. After changing either file, bump its `?v=` number in `musings-base.njk` so browsers fetch the new copy.
+The article page is `_includes/musing.njk` (inside `_includes/musings-base.njk`), styled by `css/musings.css`. `js/musings.js` adds the share buttons, the reading events, the chapter rail (one line per `##` heading, shown when there are three or more; hover to see names with a mouse, drag along it to scrub through chapters on touch screens) and the back-to-top button. After changing either file, bump its `?v=` number in `musings-base.njk` so browsers fetch the new copy.
 
 Don't use a `<nav>` element inside a page: `styles.css` styles every `nav` as the fixed site header. The chapter rail is a `div` with `role="navigation"` for that reason.
 

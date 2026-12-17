@@ -14,7 +14,7 @@ I went through my notes from the past 12 months and put together some of the mor
 
 ## January — Rethinking how the agency operates
 
-I started the year working with Aditya to redesign how the agency operates, moving towards a pod structure that gives smaller teams ownership of a portfolio of clients.
+I started the year working with [Aditya](https://www.linkedin.com/in/theadityamahapatra/) to redesign how the agency operates, moving towards a pod structure that gives smaller teams ownership of a portfolio of clients.
 
 I also redesigned our creator discovery process. Previously, requests were scattered across multiple email threads, making it difficult to manage deadlines, allocate resources and track progress.
 

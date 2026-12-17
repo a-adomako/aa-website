@@ -33,7 +33,7 @@ If preview prints "Image resizing is off", your Node install can't load the imag
 
 ## Chapters and back to top
 
-Each `##` heading in a musing becomes a chapter. When a musing has three or more, a rail of short lines appears beside the article, one line per chapter, with the chapter being read highlighted. Hovering it (or tapping it on a phone) shows the chapter names, and choosing one jumps there and updates the address bar, so a chapter can be linked directly. Use the editor's heading style for section titles, not bold text, or they won't appear. `###` subheadings are not listed.
+Each `##` heading in a musing becomes a chapter. When a musing has three or more, a rail of short lines appears beside the article, one line per chapter, with the chapter being read highlighted. On a computer, hovering it shows the chapter names and clicking one jumps there. On a phone or tablet the lines sit on the right edge: drag a thumb up and down them to flick through chapters, with the page following and a bubble showing each chapter's name, or tap a line to jump straight there. Either way the address bar updates, so a chapter can be linked directly. Use the editor's heading style for section titles, not bold text, or they won't appear. `###` subheadings are not listed.
 
 A back-to-top button appears once a reader reaches the end of the article.
 
@@ -60,7 +60,7 @@ Umami and GA4 record page views, referrers (including LinkedIn and search engine
 | `musing_share` | A share button is used (`method`: `linkedin` or `copy`) |
 | `musing_related_click` | A "More musings" link is clicked |
 | `musing_cta_click` | "See my projects", "Get in touch" or "Join the discussion on LinkedIn" is clicked |
-| `musing_chapter_click` | A chapter is chosen in the side chapter rail (`chapter`: its number, from 1) |
+| `musing_chapter_click` | A chapter is chosen in the side chapter rail (`chapter`: its number, from 1; `method`: `click`, or `scrub` for a drag on a touch screen, counted once where the finger lifts) |
 | `musing_back_to_top` | The back-to-top button is used |
 
 There is no separate `musing_view` event, because both tools already count page views per URL.
